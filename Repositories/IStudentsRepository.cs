@@ -10,5 +10,8 @@ namespace UniversityMenuApp.Repositories
     public interface IStudentsRepository
     {
         List<Student> GetAll();
+        void Add(Student student);
+        void Update(Student student);
+        void Delete(int id);
     }
 }

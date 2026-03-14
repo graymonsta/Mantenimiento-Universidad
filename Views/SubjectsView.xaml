@@ -1,10 +1,33 @@
-<UserControl x:Class="UniversityMenuApp.Views.SubjectsView"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="UniversityMenuApp.Views.SubjectsView"
+             Height="452" Width="559">
     <Grid Margin="24">
-        <StackPanel>
-            <TextBlock Text="Mantenimiento de Asignaturas" FontSize="22" FontWeight="SemiBold"/>
-            <TextBlock Margin="0,10,0,0" Text="Laboratorio: implementar CRUD similar a Alumnos."/>
+        <StackPanel Margin="0,0,-9,0">
+            <TextBlock Text="Mantenimiento de Asignaturas" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,179"/>
         </StackPanel>
+        <DataGrid HorizontalAlignment="Left"
+                  Height="350"
+                  Margin="0,54,0,0"
+                  VerticalAlignment="Top"
+                  Width="304"
+                  ItemsSource="{Binding Subjects}"
+                  SelectedItem="{Binding SelectedSubject}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Label Content="Nombre Asignatura" HorizontalAlignment="Left" Margin="314,97,0,0" VerticalAlignment="Top" FontWeight="Bold"/>
+        <TextBox Text="{Binding FormName}" HorizontalAlignment="Left" Height="15" Margin="318,119,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="133"/>
+        <Button Content="Agregar" HorizontalAlignment="Left" VerticalAlignment="Center" FontWeight="Bold" Margin="318,0,0,0" Command="{Binding AddSubjectCommand}"/>
+        <Button Content="Modificar" HorizontalAlignment="Left" Margin="379,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Command="{Binding UpdateSubjectCommand}"/>
+        <Button Content="Eliminar" HorizontalAlignment="Left" Margin="451,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Command="{Binding DeleteSubjectCommand}"/>
+        <Button Content="Exportar" HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" Margin="379,219,0,0" Width="59" Command="{Binding ExportExcelCommand}"/>
     </Grid>
 </UserControl>
